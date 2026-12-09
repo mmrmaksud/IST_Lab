@@ -1,0 +1,13 @@
+That means every experiment should've:
+
+1. Introduction (a small description about your experiment within 3/4 lines)
+2. Implementation/Code (add proper snapshots specially for packet tracer experiments)
+3. Input, Output 
+4. Conclusion
+_____________________________
+
+Exclude Experiment 3 from Part A and Experiment 6 from Part B.
+_____________________________
+
+Lab Report can be handwritten or computer typed (both allowed)
+Submit Lab report using a file (spiral binding not encouraged)

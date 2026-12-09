@@ -1,0 +1,135 @@
+Router0 → CLI
+
+enable
+configure terminal
+
+! LAN 1
+interface gigabitEthernet 0/0
+ip address 192.168.1.1 255.255.255.0
+no shutdown
+exit
+
+! LAN 2
+interface gigabitEthernet 0/1
+ip address 192.168.2.1 255.255.255.0
+no shutdown
+exit
+
+! WAN PPP Configuration
+interface serial 0/0/0
+ip address 10.0.0.1 255.255.255.252
+encapsulation ppp
+no shutdown
+exit
+
+! Static Routing
+ip route 192.168.3.0 255.255.255.0 10.0.0.2
+ip route 192.168.4.0 255.255.255.0 10.0.0.2
+
+end
+write
+
+-----------------
+
+Router1 → CLI
+
+enable
+configure terminal
+
+! LAN 3
+interface gigabitEthernet 0/0
+ip address 192.168.3.1 255.255.255.0
+no shutdown
+exit
+
+! LAN 4
+interface gigabitEthernet 0/1
+ip address 192.168.4.1 255.255.255.0
+no shutdown
+exit
+
+! WAN PPP Configuration
+interface serial 0/0/0
+ip address 10.0.0.2 255.255.255.252
+encapsulation ppp
+no shutdown
+exit
+
+! Static Routing
+ip route 192.168.1.0 255.255.255.0 10.0.0.1
+ip route 192.168.2.0 255.255.255.0 10.0.0.1
+
+end
+write
+
+--------------
+
+
+PC
+
+IP Address
+
+Gateway
+
+PC0
+
+192.168.1.2
+
+192.168.1.1
+
+PC1
+
+192.168.1.3
+
+192.168.1.1
+
+PC2
+
+192.168.2.2
+
+192.168.2.1
+
+PC3
+
+192.168.2.3
+
+192.168.2.1
+
+PC4
+
+192.168.3.2
+
+192.168.3.1
+
+PC5
+
+192.168.3.3
+
+192.168.3.1
+
+PC6
+
+192.168.4.2
+
+192.168.4.1
+
+PC7
+
+192.168.4.3
+
+192.168.4.1
+
+--------------
+
+Interface Check:
+show ip interface brief
+
+--------------
+
+PPP Check:
+show interfaces serial 0/0/0
+
+--------------
+
+Routing Table Check:
+show ip route
